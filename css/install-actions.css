@@ -1,0 +1,65 @@
+.install-quick-actions,
+.install-config-action{
+  width:min(920px,calc(100% - 40px));
+  margin:0 auto 34px;
+  padding:18px;
+  border:1px solid #dbe7f3;
+  border-radius:16px;
+  background:#fff;
+  box-shadow:0 12px 30px rgba(8,42,82,.07);
+}
+
+.install-quick-actions{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  flex-wrap:wrap;
+}
+
+.install-config-action{
+  text-align:center;
+}
+
+.install-config-action p{
+  margin:10px 0 0;
+  color:#617188;
+  font-size:14px;
+}
+
+.install-ha-button{
+  background:#18a27a;
+  border-color:#18a27a;
+  color:#fff;
+}
+
+.install-ha-button:hover{
+  background:#148765;
+  border-color:#148765;
+  color:#fff;
+}
+
+.install-ha-button span{
+  margin-right:7px;
+  font-weight:900;
+}
+
+@media(max-width:640px){
+  .install-quick-actions,
+  .install-config-action{
+    width:calc(100% - 32px);
+    padding:14px;
+  }
+
+  .install-quick-actions{
+    display:grid;
+    grid-template-columns:1fr;
+  }
+
+  .install-quick-actions .button,
+  .install-config-action .button{
+    width:100%;
+    justify-content:center;
+    text-align:center;
+  }
+}
