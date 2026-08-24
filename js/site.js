@@ -4,6 +4,81 @@ document.addEventListener('DOMContentLoaded', function () {
   const menu = document.querySelector('.mobile-menu');
   const starTargets = document.querySelectorAll('[data-github-stars]');
 
+  function trackUmami(eventName, data) {
+    try {
+      if (window.umami && typeof window.umami.track === 'function') {
+        window.umami.track(eventName, data || {});
+      }
+    } catch (error) {}
+  }
+
+  function clickContext(link) {
+    if (link.closest('.site-header')) return link.closest('.mobile-menu') ? 'header_mobile' : 'header_desktop';
+    if (link.closest('.site-footer')) return 'footer';
+    if (link.closest('#installer')) return 'installation_hacs';
+    if (link.closest('#configurer')) return 'installation_config';
+    if (link.closest('.install-section')) return 'installation';
+    return 'site';
+  }
+
+  function enableOutboundTracking() {
+    document.querySelectorAll('a[href]').forEach(function (link) {
+      if (link.dataset.poolPilotTracked === '1') return;
+      const href = link.href || '';
+      let eventName = '';
+
+      if (href.includes('github.com/amery74/ha-poolpilot')) {
+        eventName = 'github_pool_pilot_click';
+      } else if (href.includes('github.com/amery74/pool-pilot-dashboard')) {
+        eventName = 'github_dashboard_click';
+      } else if (href.includes('my.home-assistant.io/redirect/hacs_repository/')) {
+        eventName = 'install_hacs_open';
+      } else if (href.includes('my.home-assistant.io/redirect/config_flow_start/')) {
+        eventName = 'install_configure_ha';
+      }
+
+      if (!eventName) return;
+      link.dataset.poolPilotTracked = '1';
+      link.addEventListener('click', function () {
+        trackUmami(eventName, {
+          context: clickContext(link),
+          path: window.location.pathname,
+          label: (link.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 80),
+        });
+      });
+    });
+  }
+
+  function addHomeAssistantShortcuts() {
+    const installer = document.querySelector('#installer .install-section-heading');
+    if (installer && !document.querySelector('[data-ha-install-shortcuts]')) {
+      const actions = document.createElement('div');
+      actions.className = 'install-quick-actions';
+      actions.dataset.haInstallShortcuts = '1';
+      actions.innerHTML = `
+        <a class="button install-ha-button" href="https://my.home-assistant.io/redirect/hacs_repository/?owner=amery74&repository=ha-poolpilot&category=integration" target="_blank" rel="noopener">
+          <span aria-hidden="true">↗</span> Ouvrir Pool Pilot dans HACS
+        </a>
+        <a class="button button-secondary" href="https://github.com/amery74/ha-poolpilot" target="_blank" rel="noopener">
+          Voir le dépôt GitHub
+        </a>`;
+      installer.insertAdjacentElement('afterend', actions);
+    }
+
+    const configurer = document.querySelector('#configurer .install-section-heading');
+    if (configurer && !document.querySelector('[data-ha-config-shortcut]')) {
+      const action = document.createElement('div');
+      action.className = 'install-config-action';
+      action.dataset.haConfigShortcut = '1';
+      action.innerHTML = `
+        <a class="button install-ha-button" href="https://my.home-assistant.io/redirect/config_flow_start/?domain=pool_pilot" target="_blank" rel="noopener">
+          <span aria-hidden="true">＋</span> Ajouter Pool Pilot à Home Assistant
+        </a>
+        <p>À utiliser après l’installation HACS et le redémarrage de Home Assistant.</p>`;
+      configurer.insertAdjacentElement('afterend', action);
+    }
+  }
+
   function setScrolledState() {
     if (header) {
       header.classList.toggle('is-scrolled', window.scrollY > 10);
@@ -17,6 +92,9 @@ document.addEventListener('DOMContentLoaded', function () {
       target.title = count + (count > 1 ? ' étoiles GitHub' : ' étoile GitHub');
     });
   }
+
+  addHomeAssistantShortcuts();
+  enableOutboundTracking();
 
   if (starTargets.length) {
     const cacheKey = 'pool-pilot:github-stars';
