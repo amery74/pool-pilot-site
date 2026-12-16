@@ -24,9 +24,9 @@ Dans Grav Admin :
 
 ```bash
 cd /opt/grav/user/themes/poolpilot
-git pull
+git pull --ff-only
 cd /opt/grav
-php bin/grav clear-cache
+php bin/grav clearcache
 ```
 
 
