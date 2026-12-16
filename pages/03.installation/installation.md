@@ -4,5 +4,5 @@ template: installation
 slug: installation
 visible: true
 metadata:
-  description: Guide complet pour installer Pool Pilot et Pool Pilot Dashboard via HACS.
+  description: Installez Pool Pilot depuis le Marketplace Home Assistant et ajoutez sa carte intégrée à votre tableau de bord.
 ---

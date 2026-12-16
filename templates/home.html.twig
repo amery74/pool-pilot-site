@@ -3,7 +3,7 @@
 {% block content %}
 <section class="hero" id="accueil">
   <div class="hero-copy">
-    <span class="eyebrow">INTÉGRATION HOME ASSISTANT VIA HACS</span>
+    <span class="eyebrow">INTÉGRATION COMMUNAUTAIRE HOME ASSISTANT</span>
     <h1>Votre piscine,<br><span>parfaitement pilotée.</span></h1>
     <p>
       Pool Pilot centralise le suivi de l’eau, la filtration, le chauffage,
@@ -11,14 +11,14 @@
     </p>
 
     <ul class="hero-list">
-      <li>Installation et mises à jour via HACS</li>
+      <li>Installation et mises à jour via le Marketplace</li>
       <li>Automatisations avancées</li>
       <li>Historique sur 24 h, 7 jours et 30 jours</li>
       <li>Notifications et recommandations</li>
     </ul>
 
     <div class="hero-actions">
-      <a class="button button-light" href="#installation">Installer via HACS</a>
+      <a class="button button-light" href="#installation">Installer Pool Pilot</a>
       <a class="button button-outline" href="#fonctionnalites">Découvrir les fonctionnalités</a>
     </div>
 
@@ -116,7 +116,7 @@
         les équipements et les recommandations.
       </p>
       <ul>
-        <li>Carte Lovelace installée via HACS</li>
+        <li>Carte Lovelace incluse avec l’intégration</li>
         <li>Interface adaptée au mobile et au bureau</li>
         <li>Modes simple et expert</li>
         <li>Commandes regroupées dans une seule carte</li>
@@ -258,7 +258,7 @@
 <section class="section section-installation" id="installation">
   <header class="section-heading">
     <span>INSTALLATION</span>
-    <h2>Installer Pool Pilot via HACS</h2>
+    <h2>Installer Pool Pilot depuis le Marketplace</h2>
     <p>Une installation en quatre étapes, directement depuis votre instance Home Assistant.</p>
   </header>
 
@@ -266,35 +266,35 @@
     <li>
       <b>1</b>
       <div>
-        <h3>Ajouter le dépôt</h3>
-        <p>Ajoutez le dépôt de l’intégration Pool Pilot dans les dépôts personnalisés HACS.</p>
+        <h3>Ouvrir le Marketplace</h3>
+        <p>Dans Home Assistant, ouvrez Paramètres → Marketplace.</p>
       </div>
     </li>
     <li>
       <b>2</b>
       <div>
         <h3>Installer l’intégration</h3>
-        <p>Recherchez Pool Pilot dans HACS, installez-la puis redémarrez Home Assistant.</p>
+        <p>Recherchez Pool Pilot et cliquez sur Installer.</p>
       </div>
     </li>
     <li>
       <b>3</b>
       <div>
         <h3>Configurer les équipements</h3>
-        <p>Sélectionnez vos capteurs, votre filtration et les équipements disponibles.</p>
+        <p>Ajoutez Pool Pilot dans Appareils et services, puis sélectionnez vos capteurs et vos équipements.</p>
       </div>
     </li>
     <li>
       <b>4</b>
       <div>
         <h3>Ajouter la carte Dashboard</h3>
-        <p>Installez Pool Pilot Dashboard puis ajoutez la carte à votre vue Lovelace.</p>
+        <p>Ajoutez la carte Pool Pilot Dashboard fournie avec l’intégration à votre tableau de bord.</p>
       </div>
     </li>
   </ol>
 
   <div class="section-action">
-    <a class="button" href="#documentation">Consulter la documentation</a>
+    <a class="button" href="{{ base_url_absolute }}/installation">Voir le guide d’installation</a>
   </div>
 </section>
 
@@ -307,7 +307,7 @@
 
   <div class="compatibility-list">
     <span>Home Assistant</span>
-    <span>HACS</span>
+    <span>Marketplace</span>
     <span>Poolex Aqualyser</span>
     <span>Capteurs pH</span>
     <span>ORP / Redox</span>
@@ -371,12 +371,12 @@
 
   <div class="faq-list">
     <details>
-      <summary>Pool Pilot est-il une intégration native de Home Assistant ?</summary>
-      <p>Non. Pool Pilot est une intégration personnalisée installée et mise à jour via HACS.</p>
+      <summary>Où trouver Pool Pilot ?</summary>
+      <p>Pool Pilot est disponible dans le Marketplace à partir de Home Assistant 2026.11. Sur les versions 2026.3 à 2026.10, recherchez Pool Pilot dans HACS.</p>
     </details>
     <details>
       <summary>La carte Pool Pilot Dashboard est-elle obligatoire ?</summary>
-      <p>L’intégration et la carte sont complémentaires. La carte permet de profiter de l’interface complète.</p>
+      <p>La carte est facultative et fournie avec l’intégration. Vous pouvez aussi utiliser les entités Pool Pilot dans vos tableaux de bord existants.</p>
     </details>
     <details>
       <summary>Les données restent-elles dans Home Assistant ?</summary>
@@ -388,8 +388,8 @@
 <section class="final-cta">
   <div>
     <h2>Prêt à piloter votre piscine depuis Home Assistant ?</h2>
-    <p>Installez Pool Pilot via HACS et centralisez votre bassin dans une seule interface.</p>
+    <p>Installez Pool Pilot depuis le Marketplace Home Assistant.</p>
   </div>
-  <a class="button button-light" href="#installation">Installer via HACS</a>
+  <a class="button button-light" href="#installation">Installer Pool Pilot</a>
 </section>
 {% endblock %}
